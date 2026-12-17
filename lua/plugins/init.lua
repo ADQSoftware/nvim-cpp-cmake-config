@@ -67,7 +67,6 @@ return {
       delay = 250,
       preset = "modern",
       spec = {
-        { "<leader>a", group = "AI" },
         { "<leader>c", group = "CMake / code" },
         { "<leader>d", group = "Debug / diagnostics" },
         { "<leader>f", group = "Find / format" },
@@ -76,18 +75,6 @@ return {
         { "<leader>t", group = "Terminal / themes" },
       },
     },
-  },
-
-  {
-    "kdheepak/lazygit.nvim",
-    cmd = {
-      "LazyGit",
-      "LazyGitConfig",
-      "LazyGitCurrentFile",
-      "LazyGitFilter",
-      "LazyGitFilterCurrentFile",
-    },
-    dependencies = { "nvim-lua/plenary.nvim" },
   },
 
   {

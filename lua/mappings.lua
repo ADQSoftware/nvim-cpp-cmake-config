@@ -29,7 +29,6 @@ map("n", "<leader>oh", "<cmd>LspClangdSwitchSourceHeader<cr>", { desc = "Switch 
 require("configs.cmake_actions").mappings()
 require("configs.rust").mappings()
 
-map("n", "<leader>gg", "<cmd>LazyGit<cr>", { desc = "Git LazyGit" })
 map("n", "<leader>gb", "<cmd>Telescope git_branches<cr>", { desc = "Git branches" })
 map("n", "<leader>gc", "<cmd>Telescope git_commits<cr>", { desc = "Git commits" })
 map("n", "<leader>gs", "<cmd>Telescope git_status<cr>", { desc = "Git status" })
@@ -43,20 +42,6 @@ end, { desc = "Terminal horizontal split" })
 map({ "n", "t" }, "<leader>tv", function()
   require("nvchad.term").toggle { pos = "vsp", id = "userVerticalTerm" }
 end, { desc = "Terminal vertical" })
-
-map({ "n", "t" }, "<leader>aa", function()
-  require("nvchad.term").toggle {
-    pos = "float",
-    id = "claudeTerm",
-    cmd = "claude",
-    float_opts = {
-      width = 0.9,
-      height = 0.9,
-      row = 0.05,
-      col = 0.05,
-    },
-  }
-end, { desc = "AI Claude terminal" })
 
 map("n", "<leader>db", function()
   require("dap").toggle_breakpoint()
