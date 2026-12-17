@@ -7,12 +7,27 @@ local map = vim.keymap.set
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
-map("n", "<leader>cg", "<cmd>CMakeGenerate<cr>", { desc = "CMake generate" })
-map("n", "<leader>cb", "<cmd>CMakeBuild<cr>", { desc = "CMake build" })
-map("n", "<leader>cr", "<cmd>CMakeRun<cr>", { desc = "CMake run" })
-map("n", "<leader>ct", "<cmd>CMakeSelectBuildTarget<cr>", { desc = "CMake select target" })
-map("n", "<leader>cp", "<cmd>CMakeSelectConfigurePreset<cr>", { desc = "CMake select preset" })
-map("n", "<leader>cc", "<cmd>CMakeClean<cr>", { desc = "CMake clean" })
+local function search(key, picker, scope, desc)
+  map("n", "<leader>f" .. key, function()
+    require("configs.telescope").search(picker, scope)
+  end, { desc = desc })
+end
+
+search("f", "find_files", "repo", "Repository files")
+search("F", "find_files", "all", "Repository files including ignored")
+search("d", "find_files", "folder", "Files under current file's directory")
+search("w", "live_grep", "repo", "Search repository")
+search("g", "live_grep", "folder", "Search under current file's directory")
+search("c", "grep_string", "repo", "Search word under cursor")
+map("n", "<leader>fr", "<cmd>Telescope resume<cr>", { desc = "Resume search" })
+map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", { desc = "File symbols" })
+map("n", "<leader>fS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", { desc = "Workspace symbols" })
+map("n", "grr", "<cmd>Telescope lsp_references<cr>", { desc = "References" })
+map("n", "gri", "<cmd>Telescope lsp_implementations<cr>", { desc = "Implementations" })
+map("n", "<leader>oh", "<cmd>LspClangdSwitchSourceHeader<cr>", { desc = "Switch source/header" })
+
+require("configs.cmake_actions").mappings()
+require("configs.rust").mappings()
 
 map("n", "<leader>gg", "<cmd>LazyGit<cr>", { desc = "Git LazyGit" })
 map("n", "<leader>gb", "<cmd>Telescope git_branches<cr>", { desc = "Git branches" })

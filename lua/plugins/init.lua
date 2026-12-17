@@ -4,7 +4,16 @@ return {
     event = "BufWritePre",
     opts = require "configs.conform",
   },
-{
+  {
+    "AndresDuque/confly",
+    main = "confly",
+    cmd = { "Confly", "ConflyFiles", "ConflyResolve", "ConflyClose" },
+    opts = {},
+    keys = {
+      { "<leader>gm", "<cmd>Confly<cr>", desc = "Resolve Git conflicts" },
+    },
+  },
+  {
     "mrcjkb/rustaceanvim",
     version = "^6",
     ft = { "rust" },
@@ -15,43 +24,17 @@ return {
           default_settings = {
             ["rust-analyzer"] = {
               cargo = {
-                allFeatures = true,
+                allFeatures = false,
               },
               check = {
                 command = "clippy",
               },
             },
           },
-        }
+        },
       }
     end,
 
-    keys = {
-      {
-        "<leader>rr",
-        "<cmd>RustLsp runnables<CR>",
-        desc = "Rust runnables",
-        ft = "rust",
-      },
-      {
-        "<leader>re",
-        "<cmd>RustLsp explainError<CR>",
-        desc = "Rust explain error",
-        ft = "rust",
-      },
-      {
-        "<leader>rm",
-        "<cmd>RustLsp expandMacro<CR>",
-        desc = "Rust expand macro",
-        ft = "rust",
-      },
-      {
-        "<leader>rc",
-        "<cmd>RustLsp openCargo<CR>",
-        desc = "Rust open Cargo.toml",
-        ft = "rust",
-      },
-    },
   },
   -- These are some examples, uncomment them if you want to see them work!
   {
@@ -89,6 +72,7 @@ return {
         { "<leader>d", group = "Debug / diagnostics" },
         { "<leader>f", group = "Find / format" },
         { "<leader>g", group = "Git" },
+        { "<leader>r", group = "Rust / Cargo" },
         { "<leader>t", group = "Terminal / themes" },
       },
     },
@@ -109,29 +93,38 @@ return {
   {
     "nvim-telescope/telescope.nvim",
     dependencies = {
+      "nvim-telescope/telescope-ui-select.nvim",
       {
         "nvim-telescope/telescope-fzf-native.nvim",
         build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release && cmake --install build --prefix build",
       },
     },
     opts = function(_, opts)
-      opts.extensions = opts.extensions or {}
-      opts.extensions.fzf = {
-        fuzzy = true,
-        override_generic_sorter = true,
-        override_file_sorter = true,
-        case_mode = "smart_case",
-      }
-      table.insert(opts.extensions_list, "fzf")
-      return opts
+      return require("configs.telescope").options(opts)
+    end,
+    config = function(_, opts)
+      local telescope = require "telescope"
+      telescope.setup(opts)
+      for _, ext in ipairs(opts.extensions_list) do
+        telescope.load_extension(ext)
+      end
     end,
   },
 
   {
     "Civitasv/cmake-tools.nvim",
-    dependencies = { "nvim-lua/plenary.nvim" },
+    dependencies = { "nvim-lua/plenary.nvim", "nvim-telescope/telescope.nvim" },
+    -- Restore the session for the statusline when starting in a CMake project.
+    event = vim.uv.fs_stat("CMakeLists.txt") and "VeryLazy" or nil,
     cmd = {
       "CMakeBuild",
+      "CMakeLaunchArgs",
+      "CMakeRunTest",
+      "CMakeSelectBuildPreset",
+      "CMakeSelectLaunchTarget",
+      "CMakeStopExecutor",
+      "CMakeStopRunner",
+      "CMakeSettings",
       "CMakeClean",
       "CMakeDebug",
       "CMakeGenerate",

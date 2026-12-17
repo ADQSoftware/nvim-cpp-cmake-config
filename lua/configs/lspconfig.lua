@@ -10,14 +10,21 @@ vim.lsp.config("clangd", {
     "--inlay-hints",
   },
   root_markers = {
+    { "CMakePresets.json", "CMakeUserPresets.json" },
     ".clangd",
-    ".clang-tidy",
-    ".clang-format",
     "compile_commands.json",
     "compile_flags.txt",
-    "CMakeLists.txt",
     ".git",
+    "CMakeLists.txt",
   },
+  before_init = function(params, config)
+    if not config.root_dir then return end
+    local dir = require("utils.project").state(config.root_dir).compile_dir
+    if dir and vim.uv.fs_stat(dir .. "/compile_commands.json") then
+      params.initializationOptions = params.initializationOptions or {}
+      params.initializationOptions.compilationDatabasePath = dir
+    end
+  end,
 })
 
 local servers = { "html", "cssls", "clangd" }

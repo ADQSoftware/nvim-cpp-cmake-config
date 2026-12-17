@@ -14,6 +14,13 @@ M.base46 = {
 	-- },
 }
 
+M.ui = {
+  statusline = {
+    order = { "mode", "file", "git", "%=", "project", "lsp_msg", "%=", "diagnostics", "lsp", "cwd", "cursor" },
+    modules = { project = function() return require("utils.project").status() end },
+  },
+}
+
 -- M.nvdash = { load_on_startup = true }
 -- M.ui = {
 --       tabufline = {

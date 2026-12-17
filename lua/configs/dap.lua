@@ -1,10 +1,15 @@
 local dap = require "dap"
 local dapui = require "dapui"
 
+local adapter = vim.fn.stdpath "data" .. "/mason/packages/codelldb/extension/adapter/codelldb.exe"
 dap.adapters.codelldb = {
-  type = "executable",
-  command = "codelldb",
-  detached = false,
+  type = "server",
+  port = "${port}",
+  executable = {
+    command = vim.fn.executable(adapter) == 1 and adapter or "codelldb",
+    args = { "--port", "${port}" },
+    detached = false,
+  },
 }
 
 dap.configurations.c = {
